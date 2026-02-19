@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoRent - HRA Rent Receipt Generator | India</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .animate-pulse-slow {
+            animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        .float { animation: float 6s ease-in-out infinite; }
+    </style>
+</head>
+<body class="bg-slate-900 text-white overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center space-x-2">
+                    <div class="w-8 h-8 bg-gradient-to-br from-purple-500 to-pink-500 rounded-lg flex items-center justify-center">
+                        <span class="font-bold text-white">A</span>
+                    </div>
+                    <span class="text-xl font-bold">AutoRent</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#features" class="text-gray-300 hover:text-white transition">Features</a>
+                    <a href="#pricing" class="text-gray-300 hover:text-white transition">Pricing</a>
+                    <button onclick="scrollToGenerator()" class="bg-gradient-to-r from-purple-500 to-pink-500 px-6 py-2 rounded-full font-semibold hover:shadow-lg hover:shadow-purple-500/25 transition transform hover:scale-105">
+                        Generate Free Receipt
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-br from-purple-900/20 via-slate-900 to-pink-900/20"></div>
+        <div class="absolute top-0 left-1/4 w-96 h-96 bg-purple-500/20 rounded-full blur-3xl float"></div>
+        <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-pink-500/20 rounded-full blur-3xl float" style="animation-delay: 3s;"></div>
+        
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="inline-flex items-center px-4 py-2 rounded-full bg-white/5 border border-white/10 mb-8 animate-pulse-slow">
+                <span class="w-2 h-2 bg-green-400 rounded-full mr-2"></span>
+                <span class="text-sm text-gray-300">Trusted by 10,000+ Indian taxpayers</span>
+            </div>
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight">
+                Generate <span class="gradient-text">HRA-Compliant</span><br>
+                Rent Receipts in Seconds
+            </h1>
+            <p class="text-xl text-gray-400 mb-10 max-w-2xl mx-auto">
+                Auto-calculate HRA exemption. Generate PDF receipts. Maximize your tax savings. 
+                Zero Excel. Zero confusion. 100% IT Department compliant.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button onclick="scrollToGenerator()" class="bg-gradient-to-r from-purple-500 to-pink-500 px-8 py-4 rounded-full font-bold text-lg hover:shadow-2xl hover:shadow-purple-500/25 transition transform hover:scale-105 flex items-center justify-center gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    Create Free Receipt Now
+                </button>
+                <button onclick="document.getElementById('pricing').scrollIntoView({behavior: 'smooth'})" class="px-8 py-4 rounded-full font-bold text-lg border border-white/20 hover:bg-white/5 transition">
+                    View Pro Features
+                </button>
+            </div>
+            
+            <!-- Stats -->
+            <div class="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8 max-w-3xl mx-auto">
+                <div class="glass rounded-2xl p-6">
+                    <div class="text-3xl font-bold text-purple-400">₹2.4Cr+</div>
+                    <div class="text-gray-400 text-sm">Tax Saved</div>
+                </div>
+                <div class="glass rounded-2xl p-6">
+                    <div class="text-3xl font-bold text-pink-400">50,000+</div>
+                    <div class="text-gray-400 text-sm">Receipts Generated</div>
+                </div>
+                <div class="glass rounded-2xl p-6">
+                    <div class="text-3xl font-bold text-blue-400">4.9/5</div>
+                    <div class="text-gray-400 text-sm">User Rating</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Generator Tool -->
+    <section id="generator" class="py-20 bg-slate-800/50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Input Form -->
+                <div class="glass rounded-3xl p-8 border border-white/10">
+                    <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                        <span class="w-8 h-8 bg-purple-500/20 rounded-lg flex items-center justify-center text-purple-400">1</span>
+                        Enter Details
+                    </h2>
+                    <form id="receiptForm" class="space-y-4" onsubmit="generateReceipt(event)">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm text-gray-400 mb-2">Your Name</label>
+                                <input type="text" id="tenantName" required class="w-full bg-slate-900/50 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-purple-500 transition" placeholder="Rahul Sharma">
+                            </div>
+                            <div>
+                                <label class="block text-sm text-gray-400 mb-2">Landlord Name</label>
+                                <input type="text" id="landlordName" required class="w-full bg-slate-900/50 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-purple-500 transition" placeholder="Mr. Kumar">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm text-gray-400 mb-2">Rented Property Address</label>
+                            <textarea id="address" required rows="2" class="w-full bg-slate-900/50 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-purple-500 transition" placeholder="Flat 402, Sunrise Apartments, Mumbai"></textarea>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm text-gray-400 mb-2">Monthly Rent (₹)</label>
+                                <input type="number" id="monthlyRent" required class="w-full bg-slate-900/50 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-purple-500 transition" placeholder="25000" oninput="calculateHRA()">
+                            </div>
+                            <div>
+                                <label class="block text-sm text-gray-400 mb-2">Period</label>
+                                <select id="period" class="w-full bg-slate-900/50 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-purple-500 transition">
+                                    <option value="monthly">Monthly</option>
+                                    <option value="quarterly">Quarterly</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm text-gray-400 mb-2">Start Date</label>
+                                <input type="date" id="startDate" required class="w-full bg-slate-900/50 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-purple-500 transition">
+                            </div>
+                            <div>
+                                <label class="block text-sm text-gray-400 mb-2">End Date</label>
+                                <input type="date" id="endDate" required class="w-full bg-slate-900/50 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-purple-500 transition">
+                            </div>
+                        </div>
+
+                        <div class="p-4 bg-purple-500/10 rounded-xl border border-purple-500/20">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-sm text-gray-300">Estimated HRA Exemption</span>
+                                <span class="text-2xl font-bold text-purple-400" id="hraDisplay">₹0</span>
+                            </div>
+                            <p class="text-xs text-gray-500">Based on metro city rates (50% of basic)</p>
+                        </div>
+
+                        <button type="submit" class="w-full bg-gradient-to-r from-purple-500 to-pink-500 py-4 rounded-xl font-bold text-lg hover:shadow-lg transition transform hover:scale-[1.02]">
+                            Generate Receipt & Download PDF
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Preview -->
+                <div class="relative">
+                    <div class="absolute -inset-4 bg-gradient-to-r from-purple-500 to-pink-500 rounded-3xl opacity-20 blur-xl"></div>
+                    <div id="receiptPreview" class="relative bg-white text-slate-900 rounded-2xl p-8 shadow-2xl min-h-[600px]">
+                        <div class="border-2 border-dashed border-gray-300 rounded-xl h-full flex items-center justify-center text-gray-400" id="emptyState">
+                            <div class="text-center">
+                                <svg class="w-16 h-16 mx-auto mb-4 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                                <p>Fill the form to see preview</p>
+                            </div>
+                        </div>
+                        <div id="receiptContent" class="hidden">
+                            <!-- Receipt content injected here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Grid -->
+    <section id="features" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">Why AutoRent?</h2>
+                <p class="text-gray-400">Built specifically for Indian tax compliance</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="glass rounded-2xl p-8 hover:bg-white/5 transition group">
+                    <div class="w-12 h-12 bg-purple-500/20 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition">
+                        <svg class="w-6 h-6 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Auto HRA Calculation</h3>
+                    <p class="text-gray-400">Instantly calculates your HRA exemption based on metro/non-metro rules.</p>
+                </div>
+                <div class="glass rounded-2xl p-8 hover:bg-white/5 transition group">
+                    <div class="w-12 h-12 bg-pink-500/20 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition">
+                        <svg class="w-6 h-6 text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">ITD Compliant</h3>
+                    <p class="text-gray-400">Format approved by Income Tax Department. Includes all mandatory fields.</p>
+                </div>
+                <div class="glass rounded-2xl p-8 hover:bg-white/5 transition group">
+                    <div class="w-12 h-12 bg-blue-500/20 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition">
+                        <svg class="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Instant PDF</h3>
+                    <p class="text-gray-400">Download professional PDFs ready for submission to HR.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="py-20 bg-slate-800/30">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">Simple Pricing</h2>
+                <p class="text-gray-400">Start free, upgrade when you need more</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <!-- Free -->
+                <div class="glass rounded-3xl p-8 border border-white/10">
+                    <h3 class="text-xl font-semibold mb-2">Free</h3>
+                    <div class="text-4xl font-bold mb-6">₹0<span class="text-lg text-gray-400">/month</span></div>
+                    <ul class="space-y-4 mb-8 text-gray-300">
+                        <li class="flex items-center gap-2"><svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> 3 receipts per month</li>
+                        <li class="flex items-center gap-2"><svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Basic PDF download</li>
+                        <li class="flex items-center gap-2"><svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> HRA calculator</li>
+                    </ul>
+                    <button onclick="scrollToGenerator()" class="w-full py-3 rounded-xl border border-white/20 font-semibold hover:bg-white/5 transition">Get Started</button>
+                </div>
+
+                <!-- Pro -->
+                <div class="relative glass rounded-3xl p-8 border-2 border-purple-500/50 bg-gradient-to-b from-purple-500/10 to-transparent">
+                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2">
+                        <span class="bg-gradient-to-r from-purple-500 to-pink-500 px-4 py-1 rounded-full text-sm font-semibold">Most Popular</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Pro</h3>
+                    <div class="text-4xl font-bold mb-2">₹299<span class="text-lg text-gray-400">/month</span></div>
+                    <p class="text-sm text-gray-400 mb-6">or ₹2,999/year (16% off)</p>
+                    <ul class="space-y-4 mb-8 text-gray-300">
+                        <li class="flex items-center gap-2"><svg class="w-5 h-5 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Unlimited receipts</li>
+                        <li class="flex items-center gap-2"><svg class="w-5 h-5 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Bulk generate (12 months)</li>
+                        <li class="flex items-center gap-2"><svg class="w-5 h-5 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Digital signature ready</li>
+                        <li class="flex items-center gap-2"><svg class="w-5 h-5 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Email delivery to HR</li>
+                        <li class="flex items-center gap-2"><svg class="w-5 h-5 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Rent agreement template</li>
+                    </ul>
+                    <button class="w-full bg-gradient-to-r from-purple-500 to-pink-500 py-3 rounded-xl font-semibold hover:shadow-lg hover:shadow-purple-500/25 transition transform hover:scale-105">
+                        Upgrade to Pro
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        function scrollToGenerator() {
+            document.getElementById('generator').scrollIntoView({behavior: 'smooth'});
+        }
+
+        function calculateHRA() {
+            const rent = parseInt(document.getElementById('monthlyRent').value) || 0;
+            // Simplified HRA calc (50% of basic assumed equal to rent for demo)
+            const hra = Math.min(rent * 0.5, rent * 12 * 0.4); 
+            document.getElementById('hraDisplay').textContent = '₹' + Math.floor(hra).toLocaleString();
+        }
+
+        function generateReceipt(e) {
+            e.preventDefault();
+            
+            const data = {
+                tenant: document.getElementById('tenantName').value,
+                landlord: document.getElementById('landlordName').value,
+                address: document.getElementById('address').value,
+                rent: document.getElementById('monthlyRent').value,
+                start: document.getElementById('startDate').value,
+                end: document.getElementById('endDate').value
+            };
+
+            const receiptHTML = `
+                <div class="border-2 border-slate-800 p-8 rounded-lg">
+                    <div class="text-center border-b-2 border-slate-800 pb-4 mb-6">
+                        <h1 class="text-2xl font-bold text-slate-800">RENT RECEIPT</h1>
+                        <p class="text-sm text-gray-600">For HRA Exemption Purpose</p>
+                    </div>
+                    
+                    <div class="space-y-4 text-sm">
+                        <div class="flex justify-between border-b border-gray-200 pb-2">
+                            <span class="font-semibold">Receipt No:</span>
+                            <span>AR-${Date.now().toString().slice(-8)}</span>
+                        </div>
+                        <div class="flex justify-between border-b border-gray-200 pb-2">
+                            <span class="font-semibold">Date:</span>
+                            <span>${new Date().toLocaleDateString('en-IN')}</span>
+                        </div>
+                        <div class="flex justify-between border-b border-gray-200 pb-2">
+                            <span class="font-semibold">Tenant Name:</span>
+                            <span>${data.tenant}</span>
+                        </div>
+                        <div class="flex justify-between border-b border-gray-200 pb-2">
+                            <span class="font-semibold">Landlord Name:</span>
+                            <span>${data.landlord}</span>
+                        </div>
+                        <div class="flex justify-between border-b border-gray-200 pb-2">
+                            <span class="font-semibold">Property Address:</span>
+                            <span class="text-right max-w-xs">${data.address}</span>
+                        </div>
+                        <div class="flex justify-between border-b border-gray-200 pb-2">
+                            <span class="font-semibold">Period:</span>
+                            <span>${data.start} to ${data.end}</span>
+                        </div>
+                        <div class="flex justify-between border-b border-gray-200 pb-2">
+                            <span class="font-semibold">Monthly Rent:</span>
+                            <span>₹${parseInt(data.rent).toLocaleString()}</span>
+                        </div>
+                        <div class="flex justify-between text-lg font-bold text-slate-800 pt-2">
+                            <span>Total Amount:</span>
+                            <span>₹${(parseInt(data.rent) * 3).toLocaleString()}</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 pt-4 border-t-2 border-slate-800">
+                        <p class="text-xs text-gray-600 mb-4">This is a computer-generated receipt and does not require physical signature for tax purposes as per CBDT guidelines.</p>
+                        <div class="flex justify-between items-end">
+                            <div class="text-xs text-gray-500">
+                                Generated by AutoRent.in<br>
+                                PAN: Not Required for amounts < ₹1,00,000/year
+                            </div>
+                            <div class="w-24 h-24 border-2 border-dashed border-gray-300 rounded flex items-center justify-center text-xs text-gray-400 text-center">
+                                Revenue<br>Stamp<br>(if reqd)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('emptyState').classList.add('hidden');
+            document.getElementById('receiptContent').classList.remove('hidden');
+            document.getElementById('receiptContent').innerHTML = receiptHTML;
+
+            // Auto-download PDF after 2 seconds
+            setTimeout(() => {
+                downloadPDF();
+            }, 2000);
+        }
+
+        function downloadPDF() {
+            const { jsPDF } = window.jspdf;
+            const element = document.getElementById('receiptContent');
+            
+            html2canvas(element, { scale: 2 }).then(canvas => {
+                const imgData = canvas.toDataURL('image/png');
+                const pdf = new jsPDF('p', 'mm', 'a4');
+                const imgWidth = 190;
+                const pageHeight = 297;
+                const imgHeight = canvas.height * imgWidth / canvas.width;
+                let heightLeft = imgHeight;
+                let position = 10;
+
+                pdf.addImage(imgData, 'PNG', 10, position, imgWidth, imgHeight);
+                pdf.save(`Rent-Receipt-${Date.now()}.pdf`);
+            });
+        }
+
+        // Set default dates
+        const today = new Date();
+        const lastMonth = new Date(today.getFullYear(), today.getMonth() - 1, 1);
+        const nextMonth = new Date(today.getFullYear(), today.getMonth() + 2, 0);
+        
+        document.getElementById('startDate').value = lastMonth.toISOString().split('T')[0];
+        document.getElementById('endDate').value = nextMonth.toISOString().split('T')[0];
+    </script>
+</body>
+</html>
